@@ -236,33 +236,7 @@ var PROJETOS = {
   });
 })();
 
-/* ------------------------------------------------------------------
-   Origem do contato no WhatsApp
-   Cada página tem um código (body data-pagina: SITE, CONS, AMB, IMOV, ARQ).
-   Se o endereço trouxer ?anuncio=A1 (ou utm_content=A1), o código vira
-   CONS-A1. Ele vai no fim da mensagem pronta, para a Fabiana saber de
-   qual página e de qual anúncio veio cada conversa.
------------------------------------------------------------------- */
-(function () {
-  var pagina = (document.body.getAttribute('data-pagina') || '').trim();
-  if (!pagina) return;
-  var anuncio = '';
-  try {
-    var q = new URLSearchParams(window.location.search);
-    anuncio = q.get('anuncio') || q.get('utm_content') || '';
-  } catch (e) {}
-  anuncio = anuncio.replace(/[^A-Za-z0-9-]/g, '').slice(0, 20).toUpperCase();
-  var codigo = pagina + (anuncio ? '-' + anuncio : '');
-  [].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function (a) {
-    try {
-      var u = new URL(a.href);
-      var txt = u.searchParams.get('text') || 'Olá, Fabiana!';
-      u.searchParams.set('text', txt + ' (código ' + codigo + ')');
-      a.href = u.toString();
-      a.setAttribute('data-codigo', codigo);
-    } catch (e) {}
-  });
-})();
+/* Origem do contato no WhatsApp: o código visível "(código SITE)" foi retirado em 18/12/2026 a pedido da Fabiana. */
 
 /* Barra fixa das páginas de venda: só aparece depois que o botão do topo sai da tela */
 (function () {
